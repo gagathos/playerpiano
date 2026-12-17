@@ -1,0 +1,13 @@
+{
+  "name": "playerpiano",
+  "version": "0.1.0",
+  "description": "Portable JSON synth music and Web Audio playback",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/index.js" } },
+  "files": ["src", "examples", "FORMAT.md"],
+  "scripts": { "test": "node --test", "check": "node --check src/index.js && node --check src/importers.js && node --check src/player.js" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
