@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PlayerPiano demo</title>
+<h1>PlayerPiano</h1>
+<button id="play">Play</button>
+<button id="pause">Pause</button>
+<button id="stop">Stop</button>
+<p><label>Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".6"></label></p>
+<p><label>Tempo <input id="tempo" type="range" min="60" max="200" value="120"></label></p>
+<p><label>Bass <input id="bass" type="range" min="0" max="1" step=".01" value=".65"></label></p>
+<script type="module">
+import { PlayerPiano } from '../src/index.js';
+const song = await (await fetch('./arcade.json')).json();
+const player = new PlayerPiano(song, { loop: true, volume: .6 });
+document.querySelector('#play').onclick = () => player.play();
+document.querySelector('#pause').onclick = () => player.pause();
+document.querySelector('#stop').onclick = () => player.stop();
+document.querySelector('#volume').oninput = e => player.setVolume(+e.target.value);
+document.querySelector('#tempo').oninput = e => player.setTempo(+e.target.value);
+document.querySelector('#bass').oninput = e => player.setChannelVolume('bass', +e.target.value);
+</script>
+</html>
